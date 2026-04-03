@@ -281,7 +281,7 @@ width: 120%;
       margin-bottom: 8px;
     }
 
-    @media (max-width: 900px) {
+@media (max-width: 900px) {
       .card-grid,
       .two-column,
       .hero-inner {
@@ -290,7 +290,18 @@ width: 120%;
 
       .hero-image {
         order: -1;
+width: 100%;
+    margin-right: 0;
+    justify-content: center;
       }
+
+ .hero-image img {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    transform: none;
+    object-fit: cover;
+  }
 
       .hero-text h1 {
         font-size: 2rem;
@@ -305,6 +316,7 @@ width: 120%;
         justify-content: center;
       }
     }
+
 
     @media (max-width: 600px) {
       .hero {
