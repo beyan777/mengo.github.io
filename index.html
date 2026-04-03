@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>謝罪代行サービス | Mengo</title>
+  <meta name="description" content="個人・法人向けの謝罪代行サービス。対面・電話・書面での謝罪対応を、誠実かつ丁寧にサポートします。" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+      line-height: 1.7;
+      color: #222;
+      background: #f7f8fa;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: #ffffff;
+      border-bottom: 1px solid #e5e7eb;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0;
+    }
+
+    .logo {
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #1f2937;
+    }
+.logo img {
+  height: 40px;
+}
+    .nav ul {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    .nav a {
+      font-size: 0.95rem;
+      color: #374151;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #1f2937, #374151);
+      color: #fff;
+      padding: 80px 0 70px;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .hero-text h1 {
+      font-size: 2.4rem;
+      line-height: 1.4;
+      margin-bottom: 20px;
+    }
+
+    .hero-text p {
+      font-size: 1.05rem;
+      max-width: 700px;
+      margin-bottom: 30px;
+      color: #e5e7eb;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hero-image {
+      height: 100%;
+    }
+
+    .hero-image img {
+      width: 110%;
+      height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+width: 120%;
+  transform: translateX(80px);
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 24px;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: #ffffff;
+      color: #1f2937;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+    }
+
+    .btn-secondary {
+      border: 1px solid #d1d5db;
+      color: #ffffff;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    section {
+      padding: 70px 0;
+    }
+
+    .section-title {
+      font-size: 1.8rem;
+      margin-bottom: 16px;
+      color: #111827;
+    }
+
+    .section-lead {
+      color: #4b5563;
+      margin-bottom: 32px;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      background: #ffffff;
+      padding: 24px;
+      border-radius: 12px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 12px;
+      color: #111827;
+    }
+
+    .card p,
+    .card li {
+      color: #4b5563;
+      font-size: 0.96rem;
+    }
+
+    .card ul {
+      padding-left: 18px;
+    }
+
+    .two-column {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+
+    .price-box {
+      background: #ffffff;
+      padding: 28px;
+      border-radius: 12px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+    }
+
+    .price-box h3 {
+      margin-bottom: 16px;
+      color: #111827;
+    }
+
+    .price-list {
+      list-style: none;
+    }
+
+    .price-list li {
+      padding: 12px 0;
+      border-bottom: 1px solid #e5e7eb;
+      color: #374151;
+    }
+
+    .steps {
+      list-style: none;
+      display: grid;
+      gap: 16px;
+    }
+
+    .steps li {
+      background: #ffffff;
+      padding: 18px 20px;
+      border-left: 5px solid #374151;
+      border-radius: 8px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+    }
+
+    .faq-item {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+    }
+
+    .faq-item h3 {
+      margin-bottom: 10px;
+      font-size: 1rem;
+      color: #111827;
+    }
+
+    .notice {
+      background: #fff7ed;
+      border: 1px solid #fdba74;
+      padding: 20px;
+      border-radius: 10px;
+      color: #7c2d12;
+      margin-top: 28px;
+    }
+
+    .cta {
+      background: #111827;
+      color: #ffffff;
+      text-align: center;
+      border-radius: 16px;
+      padding: 48px 24px;
+    }
+
+    .cta h2 {
+      font-size: 1.8rem;
+      margin-bottom: 12px;
+    }
+
+    .cta p {
+      color: #d1d5db;
+      margin-bottom: 24px;
+    }
+
+    footer {
+      background: #ffffff;
+      border-top: 1px solid #e5e7eb;
+      padding: 32px 0;
+      color: #4b5563;
+      font-size: 0.95rem;
+    }
+
+    .company-info p {
+      margin-bottom: 8px;
+    }
+
+    @media (max-width: 900px) {
+      .card-grid,
+      .two-column,
+      .hero-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-image {
+        order: -1;
+      }
+
+      .hero-text h1 {
+        font-size: 2rem;
+      }
+
+      .header-inner {
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .nav ul {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 60px 0 50px;
+      }
+
+      .hero-text h1 {
+        font-size: 1.7rem;
+      }
+
+      .section-title {
+        font-size: 1.5rem;
+      }
+
+      .btn {
+        width: 100%;
+        text-align: center;
+      }
+
+      .hero-buttons {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container header-inner">
+      <div class="logo"><img src="メンゴ株式会社ロゴデザインtrim.png" alt="株式会社Mengo"></div>
+      <nav class="nav">
+        <ul>
+          <li><a href="#service">サービス概要</a></li>
+          <li><a href="#features">特徴</a></li>
+          <li><a href="#price">料金</a></li>
+          <li><a href="#flow">ご利用の流れ</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">お問い合わせ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+
+        <div class="hero-text">
+          <h1>言いにくい謝罪を、<br>誠実に、丁寧に支えます。</h1>
+          <p>
+            個人・法人を問わず、対面・電話・書面での謝罪対応をサポートします。
+            ご相談内容を丁寧に伺い、状況に応じた適切な対応方法をご提案します。
+          </p>
+          <div class="hero-buttons">
+            <a href="#contact" class="btn btn-primary">無料相談はこちら</a>
+            <a href="#price" class="btn btn-secondary">料金を見る</a>
+          </div>
+        </div>
+
+        <div class="hero-image">
+          <img src="261969.jpg" alt="謝罪対応のイメージ">
+        </div>
+
+      </div>
+    </section>
+
+    <section id="service">
+      <div class="container">
+        <h2 class="section-title">サービス概要</h2>
+        <p class="section-lead">
+          当サービスは、直接の謝罪が難しい場面や、冷静かつ適切な初動対応が求められる場面において、
+          ご相談者様に代わって、または同行の形で謝罪対応を支援するサービスです。
+        </p>
+
+        <div class="card-grid">
+          <div class="card">
+            <h3>対面での謝罪支援</h3>
+            <p>必要に応じて現地での同行・代行対応を行います。事前に状況を整理し、対応方針をすり合わせます。</p>
+          </div>
+          <div class="card">
+            <h3>電話での謝罪支援</h3>
+            <p>電話での初期対応や謝意の伝達を支援します。感情的な衝突を避けたいケースにも対応します。</p>
+          </div>
+          <div class="card">
+            <h3>書面・メール文面作成</h3>
+            <p>謝罪文や説明文の作成を支援します。事実関係の整理と、過不足のない文面調整を行います。</p>
+          </div>
+        </div>
+
+        <div class="notice">
+          ※ 法令・公序良俗に反する目的、事実の偽装、詐欺的な利用、責任逃れを目的とする依頼には対応いたしません。
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <h2 class="section-title">このような場面でご相談いただけます</h2>
+        <p class="section-lead">
+          個人間のトラブルから、法人の対外説明まで、状況に応じて対応可否を判断します。
+        </p>
+
+        <div class="card-grid">
+          <div class="card">
+            <h3>法人のケース</h3>
+            <ul>
+              <li>納期遅延に関する取引先への謝罪</li>
+              <li>顧客クレームへの初動対応</li>
+              <li>ミス・不手際に関する説明補助</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>個人のケース</h3>
+            <ul>
+              <li>約束不履行に関する謝罪</li>
+              <li>金銭トラブルに関する説明補助</li>
+              <li>人間関係のトラブルに伴う謝意伝達</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>書面中心のケース</h3>
+            <ul>
+              <li>謝罪メールの作成支援</li>
+              <li>説明文・報告文の整理</li>
+              <li>伝え方の見直しと文面調整</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container">
+        <h2 class="section-title">当サービスの特徴</h2>
+        <p class="section-lead">
+          この種のサービスでは、安心感と透明性が重要です。対応範囲と姿勢を明確にしています。
+        </p>
+
+        <div class="card-grid">
+          <div class="card">
+            <h3>守秘義務の徹底</h3>
+            <p>ご相談内容や個人情報は厳重に管理し、外部に漏えいしないよう適切に取り扱います。</p>
+          </div>
+          <div class="card">
+            <h3>事前ヒアリング重視</h3>
+            <p>事実関係を確認したうえで、対応可否と実施方法を整理します。無理な受任は行いません。</p>
+          </div>
+          <div class="card">
+            <h3>明確な料金提示</h3>
+            <p>実施前に費用を提示し、納得いただいた場合のみ進行します。不明瞭な追加請求は行いません。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="price">
+      <div class="container">
+        <h2 class="section-title">料金の目安</h2>
+        <p class="section-lead">
+          内容・難易度・拘束時間によって変動します。まずは目安としてご確認ください。
+        </p>
+
+        <div class="two-column">
+          <div class="price-box">
+            <h3>基本プラン</h3>
+            <ul class="price-list">
+              <li>電話での謝意伝達支援：10,000円（税込11,000円）〜</li>
+              <li>謝罪文・説明文作成支援：15,000円（税込16,500円）〜</li>
+              <li>対面での同行・代行支援：30,000円（税込33,000円）〜</li>
+            </ul>
+          </div>
+
+          <div class="price-box">
+            <h3>補足事項</h3>
+            <ul class="price-list">
+              <li>正式料金は事前ヒアリング後にご提示します</li>
+              <li>遠方対応・長時間対応は別途見積となる場合があります</li>
+              <li>ご依頼内容によってはお受けできない場合があります</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="flow">
+      <div class="container">
+        <h2 class="section-title">ご利用の流れ</h2>
+        <p class="section-lead">
+          ご相談から実施まで、以下の流れで進めます。
+        </p>
+
+        <ol class="steps">
+          <li><strong>1. お問い合わせ</strong><br>フォームまたは電話でご相談内容の概要をお知らせください。</li>
+          <li><strong>2. ヒアリング</strong><br>状況、目的、希望する対応方法を確認します。</li>
+          <li><strong>3. 対応方針と見積提示</strong><br>対応可否、実施方法、費用を明確にご案内します。</li>
+          <li><strong>4. ご契約・実施</strong><br>内容に同意いただけた場合のみ、実施に進みます。</li>
+          <li><strong>5. 実施後のご報告</strong><br>対応結果や今後の留意点を共有します。</li>
+        </ol>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <h2 class="section-title">対応事例</h2>
+        <p class="section-lead">
+          実際の事例は匿名化のうえ掲載してください。以下は掲載イメージです。
+        </p>
+
+        <div class="card-grid">
+          <div class="card">
+            <h3>事例1：法人の納期遅延</h3>
+            <p>取引先への初動説明と謝罪方針を整理し、対外説明の文面と連絡順序を支援。</p>
+          </div>
+          <div class="card">
+            <h3>事例2：個人間のトラブル</h3>
+            <p>感情的対立を避けるため、謝意の伝達方法を整理し、書面中心での対応を実施。</p>
+          </div>
+          <div class="card">
+            <h3>事例3：顧客クレームの初動</h3>
+            <p>事実確認の不足による混乱を避けるため、初回連絡時の説明内容を整理して支援。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <h2 class="section-title">よくあるご質問</h2>
+        <p class="section-lead">
+          初回相談前によくいただく内容を掲載しています。
+        </p>
+
+        <div class="faq-item">
+          <h3>Q. どのような依頼でも受けてもらえますか？</h3>
+          <p>A. いいえ。法令違反、公序良俗違反、事実の偽装、責任逃れのみを目的とする依頼には対応しません。</p>
+        </div>
+
+        <div class="faq-item">
+          <h3>Q. 相談した内容は外部に漏れませんか？</h3>
+          <p>A. ご相談内容は守秘義務のもとで取り扱います。個人情報や相談内容は厳重に管理します。</p>
+        </div>
+
+        <div class="faq-item">
+          <h3>Q. すぐに対応してもらえますか？</h3>
+          <p>A. スケジュールと内容次第では即日対応も可能です。ただし、内容確認と対応可否の判断は事前に行います。</p>
+        </div>
+
+        <div class="faq-item">
+          <h3>Q. 本人の代わりにすべて任せられますか？</h3>
+          <p>A. 内容によります。ご本人の説明や責任表明が必要な場面では、同行支援や文面支援を提案する場合があります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="cta">
+          <h2>まずは状況をご相談ください</h2>
+          <p>
+            ご依頼内容を確認し、対応可否と進め方をご案内します。<br>
+            初回のご相談は無料です。
+          </p>
+          <div class="hero-buttons" style="justify-content: center;">
+            <a href="mailto:info@example.com" class="btn btn-primary">メールで相談する</a>
+            <a href="tel:0312345678" class="btn btn-secondary">電話で問い合わせる</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container company-info">
+      <p><strong>〇〇サービス / 〇〇株式会社</strong></p>
+      <p>所在地：東京都〇〇区〇〇 0-0-0</p>
+      <p>電話番号：03-1234-5678</p>
+      <p>メール：info@example.com</p>
+      <p>営業時間：平日 9:00〜18:00</p>
+      <p>© 2026 〇〇サービス All Rights Reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
